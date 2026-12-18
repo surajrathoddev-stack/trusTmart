@@ -113,3 +113,52 @@ Response:
 - sellerId is null until storage is approved.
 - sourceUrls is empty until a live source is approved.
 - productCheck and provenanceCompleteness are our proposal, not yet agreed with the backend team.
+
+## POST /api/sellers/assess, Example C (pharmacy category)
+{
+  "sellerId": null,
+  "sellerCategory": "PHARMACY_COMPANY",
+  "registriesRequired": {
+    "mca": true,
+    "fssai": false
+  },
+  "evidenceStatus": "UNKNOWN",
+  "score": null,
+  "factors": [
+    {
+      "check": "registry match",
+      "result": "could not be verified",
+      "reason": "no registry record found for this number"
+    },
+    {
+      "check": "website domain",
+      "result": "passed",
+      "reason": "every word of the business name appears in the domain"
+    },
+    {
+      "check": "address consistency",
+      "result": "could not be verified",
+      "reason": "no registry address available to compare"
+    }
+  ],
+  "scoringBreakdown": [
+    {
+      "component": "seller_evidence",
+      "weight": 0.4,
+      "result": "could not be verified"
+    },
+    {
+      "component": "product_check",
+      "weight": 0.4,
+      "result": "could not be verified"
+    },
+    {
+      "component": "provenance_completeness",
+      "weight": 0.2,
+      "result": "could not be verified"
+    }
+  ],
+  "explanation": "some evidence is missing or could not be verified. This is a seller evidence score only, not proof that any product is genuine.",
+  "sourceUrls": [],
+  "checkedAt": "2026-11-28T16:41:59.909657+00:00"
+}
